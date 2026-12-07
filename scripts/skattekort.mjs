@@ -42,6 +42,7 @@ if (kommando === 'status') {
   ut({
     aar,
     status: regler.status,
+    forelopig: regler.forelopig,
     dokumenter: regler.dokumenter,
     anslag: regler.anslag,
     verdier: Object.entries(regler.verdier).map(([id, v]) => ({ id, ...v })),
@@ -56,6 +57,8 @@ if (kommando === 'status') {
   const raad = lagRaad(r, trekk.parametre, trekk.tabeller, { poster, maanedslonn, tabell: inn.tabell }, inn.hendelser ?? []);
   ut({
     aar,
+    status: regler.status,
+    ...(regler.forelopig ? { forbehold: regler.forelopig.begrunnelse } : {}),
     anslag: regler.anslag,
     ...raad,
     merknader: raad.merknader.map((m) => (m.regel ? { ...m, kilde: r.kilde(m.regel) } : m)),

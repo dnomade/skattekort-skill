@@ -8,16 +8,9 @@
     },
     {
       "aar": 2027,
-      "klar": false,
-      "mangler": [
-        "Stortingets skattevedtak for 2027 er ikke publisert på Lovdata ennå",
-        "Stortingets vedtak om trygdeavgift for 2027 er ikke publisert på Lovdata ennå",
-        "Satsene for 2027 er ikke lagt inn i veilederen ennå"
-      ],
-      "finnes": [
-        "Satsforskriften 2027"
-      ],
-      "ventet": "Stortinget vedtar skatteopplegget for neste år i midten av desember. Vedtakene kommer på Lovdata noen dager etter. Skatteetaten publiserer trekktabellene i desember."
+      "klar": true,
+      "forelopig": true,
+      "forbehold": "Satsene for 2027 er foreløpige. De bygger på regjeringens forslag til statsbudsjett med endringene i budsjettavtalen, slik Skatteetaten har brukt dem i trekkrutinen for 2027. Stortinget vedtar skatteopplegget i midten av desember 2026, og noen tall kan endre seg."
     }
   ],
   "oppdateringer": "https://github.com/dnomade/skattekort-skill",
