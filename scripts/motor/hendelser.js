@@ -1,27 +1,8 @@
 // Hendelser i livet som endrer skattekortet. Hver hendelse har noen få spørsmål og en
 // funksjon som endrer feltene. Ingen tall for et bestemt år: grensene hentes fra reglene.
-                                          
+
 import { belop, kr } from './skatt.js';
-import { reisefradrag,                           } from './poster.js';
-
-                        
-             
-                
-                                                                
-                 
-                    
-  
-
-                                          
-
-                        
-             
-               
-                      
-                       
-                                                                  
-                                                                                                            
-  
+import { reisefradrag } from './poster.js';
 
 const MAANED           = { id: 'fraMaaned', tekst: 'Fra hvilken måned?', type: 'maaned', hjelp: '1 er januar, 12 er desember', standard: 1 };
 /** Andel av året fra og med måned m (1–12). */
@@ -40,8 +21,7 @@ export const HENDELSER             = [
       const andel = restAvAaret(s.fraMaaned ?? 1);
       const lonn = kr(p.lonn * (1 - andel) + s.nyAarslonn * andel);
       return { poster: { ...p, lonn }, maanedslonn: kr(s.nyAarslonn / 12) };
-    },
-  },
+    } },
   {
     id: 'permisjon',
     navn: 'Permisjon uten lønn eller redusert stilling',
@@ -53,8 +33,7 @@ export const HENDELSER             = [
     anvend(p, s) {
       const tap = (p.lonn / 12) * Math.min(12, s.maaneder) * (1 - (s.prosentLonn ?? 0) / 100);
       return { poster: { ...p, lonn: kr(p.lonn - tap) } };
-    },
-  },
+    } },
   {
     id: 'sidejobb',
     navn: 'Sidejobb eller ekstra oppdrag',
@@ -63,10 +42,8 @@ export const HENDELSER             = [
     anvend(p, s) {
       return {
         poster: { ...p, lonn: p.lonn + s.belop },
-        merknader: [{ tekst: 'Arbeidsgiver nummer to trekker med prosentsatsen på skattekortet, ikke etter tabellen.' }],
-      };
-    },
-  },
+        merknader: [{ tekst: 'Arbeidsgiver nummer to trekker med prosentsatsen på skattekortet, ikke etter tabellen.' }] };
+    } },
   {
     id: 'barn',
     navn: 'Fikk barn eller endrede utgifter til barnepass',
@@ -77,8 +54,7 @@ export const HENDELSER             = [
     ],
     anvend(p, s) {
       return { poster: { ...p, antallBarnUnder12: s.antallBarn, barnepassUtgifter: s.utgifter } };
-    },
-  },
+    } },
   {
     id: 'boliglan',
     navn: 'Nytt boliglån, refinansiering eller endret rente',
@@ -92,8 +68,7 @@ export const HENDELSER             = [
       const andel = restAvAaret(s.fraMaaned ?? 1);
       const nyeRenter = (s.laan * s.rente) / 100;
       return { poster: { ...p, renteutgifter: kr(p.renteutgifter * (1 - andel) + nyeRenter * andel) } };
-    },
-  },
+    } },
   {
     id: 'pendling',
     navn: 'Lengre arbeidsvei eller pendling',
@@ -106,10 +81,8 @@ export const HENDELSER             = [
       const fradrag = reisefradrag(r, s.kmEnVei * 2, s.dager);
       return {
         poster: { ...p, reisefradrag: fradrag },
-        merknader: fradrag === 0 ? [{ tekst: `Reisen gir ikke fradrag før den er verdt mer enn ${belop(r.hent('reisefradrag.bunnbelop'))} kr i året.`, regel: 'reisefradrag.bunnbelop' }] : [],
-      };
-    },
-  },
+        merknader: fradrag === 0 ? [{ tekst: `Reisen gir ikke fradrag før den er verdt mer enn ${belop(r.hent('reisefradrag.bunnbelop'))} kr i året.`, regel: 'reisefradrag.bunnbelop' }] : [] };
+    } },
   {
     id: 'utleie',
     navn: 'Leier ut bolig, hytte eller rom',
@@ -117,8 +90,7 @@ export const HENDELSER             = [
     sporsmal: [{ id: 'overskudd', tekst: 'Hva sitter du igjen med etter kostnader i år?', type: 'kr' }],
     anvend(p, s) {
       return { poster: { ...p, utleie: s.overskudd } };
-    },
-  },
+    } },
   {
     id: 'aksjer',
     navn: 'Solgte aksjer eller fond',
@@ -126,8 +98,7 @@ export const HENDELSER             = [
     sporsmal: [{ id: 'gevinst', tekst: 'Gevinst i kroner (tap som minus)', type: 'kr' }],
     anvend(p, s) {
       return { poster: { ...p, aksjegevinst: s.gevinst } };
-    },
-  },
+    } },
   {
     id: 'bsu',
     navn: 'Sparer i BSU',
@@ -138,8 +109,7 @@ export const HENDELSER             = [
     ],
     anvend(p, s) {
       return { poster: { ...p, bsuInnskudd: s.innskudd, alder: s.alder } };
-    },
-  },
+    } },
   {
     id: 'fagforening',
     navn: 'Meldte deg inn i en fagforening',
@@ -147,8 +117,7 @@ export const HENDELSER             = [
     sporsmal: [{ id: 'kontingent', tekst: 'Hva betaler du i kontingent i år?', type: 'kr' }],
     anvend(p, s) {
       return { poster: { ...p, fagforening: s.kontingent } };
-    },
-  },
+    } },
   {
     id: 'gaver',
     navn: 'Gir penger til frivillige organisasjoner',
@@ -156,8 +125,7 @@ export const HENDELSER             = [
     sporsmal: [{ id: 'belop', tekst: 'Hvor mye gir du i år?', type: 'kr' }],
     anvend(p, s) {
       return { poster: { ...p, gaver: s.belop } };
-    },
-  },
+    } },
   {
     id: 'sparing',
     navn: 'Mer penger i banken',
@@ -165,8 +133,7 @@ export const HENDELSER             = [
     sporsmal: [{ id: 'renter', tekst: 'Hvor mye regner du med å få i renter i år?', type: 'kr' }],
     anvend(p, s) {
       return { poster: { ...p, renteinntekter: s.renter } };
-    },
-  },
+    } },
 ];
 
 export function finnHendelse(id        )           {

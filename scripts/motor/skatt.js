@@ -1,34 +1,6 @@
 // Beregner skatt for et inntektsår for en person, ut fra reglene for året.
 // Forenklinger: ingen skattebegrensning ved lav inntekt, ingen ektefelleregler,
 // kommunal skattøre er maksimumssatsen (alle kommuner bruker den).
-                                          
-
-                        
-                                                                                 
-                
-                                                     
-                   
-                                                                                                            
-                   
-                                                                                                  
-                          
-                                                      
-                         
-                                                                 
-                         
-  
-
-                               
-                        
-                        
-                            
-                                    
-                                 
-                     
-                       
-                        
-              
-  
 
 export const kr = Math.round;
 /** Beløp med mellomrom som tusenskille, slik det skrives på norsk: 25 000. */
@@ -96,6 +68,5 @@ export function beregnSkatt(r        , g          )                  {
     trinnskatt: ts,
     trygdeavgift: ta,
     skattefradrag: sf,
-    sum: brutto - sf,
-  };
+    sum: brutto - sf };
 }

@@ -1,32 +1,7 @@
 // Leser regler for et inntektsår. Motoren kjenner bare id-ene i regler/ÅÅÅÅ.json,
 // aldri tall, så et nytt år er bare en ny JSON-fil.
 
-                          
-                
-                                            
-                      
-                                                                             
-  
-
-                        
-              
-                 
-                                     
-                                                                            
-                                                                
-                                      
-  
-
 /** sats i prosent (1,7 pst. er 1.7), slik den står i vedtaket. */
-                                                     
-
-                      
-              
-                                                                                          
-                           
-                      
-                                         
-  
 
 /** Verdiene motoren trenger. Mangler en av dem i regelfilen, feiler lesingen med en gang. */
 export const PAAKREVDE = [
@@ -74,8 +49,7 @@ export function lagRegler(fil          )         {
       const v = fil.verdier[id];
       if (!v) throw new Error(`Regelen ${id} finnes ikke for ${fil.aar}`);
       return v.kilde;
-    },
-  };
+    } };
 }
 
 /** Finnes verdien for året? Brukes for regler som ikke gjelder alle år (f.eks. BSU). */

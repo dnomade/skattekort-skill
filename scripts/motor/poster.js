@@ -1,37 +1,13 @@
 // Feltene på skattekortet, omtrent som på «Endre skattekort» hos Skatteetaten.
 // Brukeren fyller inn det som står der i dag, og hendelsene endrer feltene.
 // Her gjøres beløpene om til grunnlaget for skatteberegningen, med grensene for året.
-                                          
-                                           
-import { belop, kr, pst } from './skatt.js';
 
-                      
-               
-                  
-                         
-                                                            
-                 
-                                                                                   
-                       
-                        
-                                                                       
-                       
-                                                                                        
-                            
-                            
-                      
-                
-                      
-                
-                       
-                        
-  
+import { belop, kr, pst } from './skatt.js';
 
 export const TOMME_POSTER         = {
   lonn: 0, pensjon: 0, renteinntekter: 0, utleie: 0, aksjegevinst: 0, renteutgifter: 0,
   reisefradrag: 0, barnepassUtgifter: 0, antallBarnUnder12: 0, fagforening: 0, gaver: 0,
-  bsuInnskudd: 0, alder: 40, andreFradrag: 0, tiltakssonen: false,
-};
+  bsuInnskudd: 0, alder: 40, andreFradrag: 0, tiltakssonen: false };
 
 /** Navn på feltene slik brukeren ser dem, i den rekkefølgen de vises. */
 export const FELTNAVN                                        = {
@@ -46,10 +22,7 @@ export const FELTNAVN                                        = {
   fagforening: 'Fagforeningskontingent',
   gaver: 'Gaver til frivillige organisasjoner',
   bsuInnskudd: 'Innskudd på BSU',
-  andreFradrag: 'Andre fradrag',
-};
-
-                                                        
+  andreFradrag: 'Andre fradrag' };
 
 export function foreldrefradragMaks(r        , antallBarn        )         {
   if (antallBarn <= 0) return 0;
@@ -92,8 +65,6 @@ export function tilGrunnlag(r        , p        )                               
       kapitalinntekt,
       fradrag,
       skattefradrag: kr(pst(bsuGrunnlag, r.hent('bsu.sats'))),
-      tiltakssonen: p.tiltakssonen,
-    },
-    merknader,
-  };
+      tiltakssonen: p.tiltakssonen },
+    merknader };
 }

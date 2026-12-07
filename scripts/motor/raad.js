@@ -1,34 +1,11 @@
 // Setter det hele sammen: dagens skattekort + hendelser gir nye verdier per felt,
 // ny skatt for året og hvilken tabell som passer.
-                                          
-import { beregnSkatt,                      } from './skatt.js';
-import { tabelltrekk,                                  } from './trekk.js';
-import { foreslaaTabell,                    } from './forslag.js';
-import { finnHendelse,           } from './hendelser.js';
-import { FELTNAVN, tilGrunnlag,                           } from './poster.js';
 
-                                                     
-
-                                                                                        
-
-                    
-                       
-                             
-                              
-                                                                                           
-                              
-                          
-                                
-                       
-  
-
-                            
-                 
-                          
-                      
-                                                                    
-                  
-  
+import { beregnSkatt } from './skatt.js';
+import { tabelltrekk } from './trekk.js';
+import { foreslaaTabell } from './forslag.js';
+import { finnHendelse } from './hendelser.js';
+import { FELTNAVN, tilGrunnlag } from './poster.js';
 
 export function lagRaad(
   r        ,
@@ -73,6 +50,5 @@ export function lagRaad(
     utenEndring,
     anbefalt: forslag.anbefalt,
     alternativer: forslag.alternativer,
-    merknader,
-  };
+    merknader };
 }

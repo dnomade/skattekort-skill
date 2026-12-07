@@ -1,23 +1,7 @@
 // Finner tabellen som gir et forskuddstrekk nærmest den beregnede skatten for året.
-                                          
-import { beregnSkatt,                                     } from './skatt.js';
-import { tabelltrekk,                                  } from './trekk.js';
 
-                             
-                 
-                       
-                                                                                    
-                    
-                                                     
-                     
-  
-
-                       
-                         
-                          
-                                                                    
-                                
-  
+import { beregnSkatt } from './skatt.js';
+import { tabelltrekk } from './trekk.js';
 
 /**
  * Forutsetter fast månedslønn fra en arbeidsgiver gjennom hele året, der lønn i grunnlaget

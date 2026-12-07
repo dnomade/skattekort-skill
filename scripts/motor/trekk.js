@@ -2,49 +2,16 @@
 // (github.com/Skatteetaten/trekktabell), men med satsene fra regler/ÅÅÅÅ.json.
 // Det som bare finnes i trekkrutinen (justert minstefradrag i tabellene, standardfradrag,
 // sjøfradrag, finnmarksfradrag), leses fra data/trekktabeller/ÅÅÅÅ/konstanter.json.
-                                          
+
 import { kr, pst, skattore, fellesskatt, trinnskatt } from './skatt.js';
 
-                                                                                       
-
-                      
-                   
-                                                                                   
-                        
-                                        
-                            
-  
-
 /** Verdier fra trekkrutinens Konstanter-klasse som ikke står i skattevedtaket. */
-                              
-                                  
-                                 
-                                 
-                           
-                             
-                       
-                            
-                        
-                      
-                          
-                                 
-  
-
-                
-                          
-                       
-                                  
-                               
-                    
-                            
-  
 
 /** Periodene i trekkrutinen. Trekkperioden 10,5 betyr ingen trekk i desember og halvt trekk i juni. */
 export const PERIODER                          = {
   maaned: { inntektsperiode: 12.12, trekkperiode: 10.5, inntektsperiodeStandard: 12, trekkperiodeStandard: 10.5, avrunding: 100, maksTrekkgrunnlag: 200000 },
   '14dager': { inntektsperiode: 26.26, trekkperiode: 23, inntektsperiodeStandard: 26, trekkperiodeStandard: 23, avrunding: 50, maksTrekkgrunnlag: 100000 },
-  uke: { inntektsperiode: 52.52, trekkperiode: 46, inntektsperiodeStandard: 52, trekkperiodeStandard: 46, avrunding: 20, maksTrekkgrunnlag: 50000 },
-};
+  uke: { inntektsperiode: 52.52, trekkperiode: 46, inntektsperiodeStandard: 52, trekkperiodeStandard: 46, avrunding: 20, maksTrekkgrunnlag: 50000 } };
 
 const erStandard = (t        ) => t.type === 'STANDARDFRADRAG' || t.type === 'SJØ' || t.type === 'FINNMARK';
 
