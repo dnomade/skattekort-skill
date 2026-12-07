@@ -1,0 +1,26 @@
+{
+  "bygget": "2026-12-07",
+  "lovdata": "2026-12-05.c4b814f1",
+  "aar": [
+    {
+      "aar": 2026,
+      "klar": true
+    },
+    {
+      "aar": 2027,
+      "klar": false,
+      "mangler": [
+        "Stortingets skattevedtak for 2027 er ikke publisert på Lovdata ennå",
+        "Stortingets vedtak om trygdeavgift for 2027 er ikke publisert på Lovdata ennå",
+        "Skatteetaten har ikke publisert trekktabellene for 2027 ennå",
+        "Satsene for 2027 er ikke lagt inn i veilederen ennå"
+      ],
+      "finnes": [
+        "Satsforskriften 2027"
+      ],
+      "ventet": "Stortinget vedtar skatteopplegget for neste år i midten av desember. Vedtakene kommer på Lovdata noen dager etter. Skatteetaten publiserer trekktabellene i desember."
+    }
+  ],
+  "oppdateringer": "https://github.com/dnomade/skattekort-skill",
+  "nyesteStatus": "https://raw.githubusercontent.com/dnomade/skattekort-skill/main/data/status.json"
+}
