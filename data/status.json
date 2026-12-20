@@ -1,5 +1,5 @@
 {
-  "bygget": "2026-12-19",
+  "bygget": "2026-12-20",
   "lovdata": "2026-12-19.0ac237f9",
   "aar": [
     {
@@ -8,9 +8,7 @@
     },
     {
       "aar": 2027,
-      "klar": true,
-      "forelopig": true,
-      "forbehold": "Satsene for 2027 er foreløpige. De bygger på regjeringens forslag til statsbudsjett med endringene i budsjettavtalen, slik Skatteetaten har brukt dem i trekkrutinen for 2027. Stortinget vedtar skatteopplegget i midten av desember 2026, og noen tall kan endre seg."
+      "klar": true
     }
   ],
   "oppdateringer": "https://github.com/dnomade/skattekort-skill",
